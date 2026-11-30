@@ -100,22 +100,28 @@ function footer(base) {
     return `<footer class="site-footer">
     <div class="container">
         <div class="site-footer__top">
-            <div class="site-footer__about">
+            <div class="site-footer__brand">
                 <a class="brand brand--footer" href="${base}index.html">${ICONS.logo}<span>PatientLab</span></a>
                 <p>Clear, trustworthy information about laboratory tests, written for patients.</p>
             </div>
-            <nav aria-label="Footer">
-                <ul class="site-footer__links">
-${links}
-                </ul>
-            </nav>
+            <div class="site-footer__about">
+                <h2>About PatientLab</h2>
+                <p>PatientLab is an educational resource designed to help people understand laboratory tests and have more informed conversations with healthcare professionals.</p>
+            </div>
         </div>
         <div class="site-footer__disclaimer">
             <h2>Medical disclaimer</h2>
             <p>PatientLab provides general educational information about laboratory tests. It is not medical advice, cannot diagnose any condition and is not a substitute for advice from a qualified healthcare professional. Always discuss your results and any preparation instructions with your healthcare provider or laboratory. If you feel very unwell, seek urgent medical help.</p>
             <p>PatientLab does not ask for, collect or store any personal health information.</p>
         </div>
-        <p class="site-footer__copyright">&copy; ${new Date().getFullYear()} PatientLab</p>
+        <div class="site-footer__bottom">
+            <p class="site-footer__copyright">&copy; ${new Date().getFullYear()} PatientLab. All rights reserved.</p>
+            <nav aria-label="Footer">
+                <ul class="site-footer__links">
+${links}
+                </ul>
+            </nav>
+        </div>
     </div>
 </footer>`;
 }
@@ -287,8 +293,9 @@ ${test.abnormal.map((a) => `    <div><dt>${esc(a.finding)}</dt><dd>${esc(a.meani
     <meta property="og:site_name" content="PatientLab">
     <meta property="og:title" content="${esc(testDisplayName(test))} | PatientLab">
     <meta property="og:description" content="${esc(description)}">
-    <meta name="theme-color" content="#246b55">
+    <meta name="theme-color" content="#244b70">
     <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="${base}fonts/inter/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="${base}css/style.css">
     <script>document.documentElement.classList.add("js");</script>
     <script type="application/ld+json">${jsonLd}</script>
