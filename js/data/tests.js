@@ -39,14 +39,14 @@ const PATIENTLAB_TESTS = [
     /* ---------------- HAEMATOLOGY ---------------- */
     {
         id: "full-blood-count",
-        name: "Full Blood Count",
+        name: "Full blood count",
         abbreviation: "FBC",
         aliases: ["FBC", "CBC", "Complete blood count", "Blood count", "Haemogram"],
         keywords: ["hemogram", "anaemia", "anemia", "haemoglobin", "hemoglobin", "hb", "white cells", "red cells", "platelets", "infection", "tired"],
         category: "haematology",
         popular: true,
         summary:
-            "A Full Blood Count looks at the three main types of cell in your blood: red blood cells, white blood cells and platelets. It is one of the most commonly requested blood tests and gives a broad picture of your general health.",
+            "A full blood count looks at the three main types of cell in your blood: red blood cells, white blood cells and platelets. It is one of the most commonly requested blood tests and gives a broad picture of your general health.",
         why: [
             "As part of a general health check, or before an operation.",
             "To look for a cause of symptoms such as tiredness, weakness, breathlessness, bruising or bleeding easily, or frequent infections.",
@@ -138,7 +138,7 @@ const PATIENTLAB_TESTS = [
     /* ---------------- CLINICAL CHEMISTRY ---------------- */
     {
         id: "fasting-plasma-glucose",
-        name: "Fasting Plasma Glucose",
+        name: "Fasting plasma glucose",
         abbreviation: "FPG",
         aliases: ["FPG", "FBS", "Fasting blood sugar", "Fasting blood glucose", "Fasting glucose"],
         keywords: ["sugar", "blood sugar", "glucose", "diabetes", "diabetic", "prediabetes"],
@@ -222,7 +222,7 @@ const PATIENTLAB_TESTS = [
     /* ---------------- ELECTROLYTES, UREA AND CREATININE ---------------- */
     {
         id: "urea-electrolytes-creatinine",
-        name: "Urea, Electrolytes and Creatinine",
+        name: "Urea, electrolytes and creatinine",
         abbreviation: "U&E",
         aliases: ["U&E", "E/U/Cr", "EUCr", "UEC", "Renal function test", "Kidney function test"],
         keywords: ["kidney", "kidneys", "renal", "rft", "electrolytes", "sodium", "potassium", "chloride", "bicarbonate", "urea", "creatinine", "egfr", "dehydration", "salt"],
@@ -319,7 +319,7 @@ const PATIENTLAB_TESTS = [
     /* ---------------- LIVER FUNCTION ---------------- */
     {
         id: "liver-function-tests",
-        name: "Liver Function Tests",
+        name: "Liver function tests",
         abbreviation: "LFT",
         aliases: ["LFT", "LFTs", "Liver panel", "Liver profile", "Hepatic function panel"],
         keywords: ["liver", "jaundice", "yellow", "bilirubin", "alt", "ast", "alp", "ggt", "albumin", "alcohol", "fatty liver"],
@@ -417,7 +417,7 @@ const PATIENTLAB_TESTS = [
     /* ---------------- LIPIDS ---------------- */
     {
         id: "lipid-profile",
-        name: "Lipid Profile",
+        name: "Lipid profile",
         abbreviation: "",
         aliases: ["Lipid panel", "Cholesterol test", "Lipogram", "Fasting lipids"],
         keywords: ["cholesterol", "ldl", "hdl", "triglycerides", "triglyceride", "fat", "fats", "heart", "statin", "stroke"],
@@ -509,7 +509,7 @@ const PATIENTLAB_TESTS = [
     /* ---------------- ENDOCRINOLOGY ---------------- */
     {
         id: "thyroid-function-tests",
-        name: "Thyroid Function Tests",
+        name: "Thyroid function tests",
         abbreviation: "TFT",
         aliases: ["TFT", "TFTs", "Thyroid panel", "Thyroid profile", "TSH", "Free T4", "FT4", "Free T3", "FT3"],
         keywords: ["thyroid", "goitre", "goiter", "underactive", "overactive", "hypothyroidism", "hyperthyroidism", "levothyroxine", "thyroxine", "hormone"],
@@ -600,7 +600,7 @@ const PATIENTLAB_TESTS = [
     /* ---------------- IMMUNOLOGY AND SEROLOGY ---------------- */
     {
         id: "hepatitis-b-surface-antigen",
-        name: "Hepatitis B Surface Antigen",
+        name: "Hepatitis B surface antigen",
         abbreviation: "HBsAg",
         aliases: ["HBsAg", "Hep B test", "Hepatitis B test", "Australia antigen"],
         keywords: ["hepatitis", "hepatitis b", "hbv", "liver infection", "screening", "antenatal", "virus"],
@@ -682,7 +682,7 @@ const PATIENTLAB_TESTS = [
     /* ---------------- MICROBIOLOGY ---------------- */
     {
         id: "urine-microscopy-culture-sensitivity",
-        name: "Urine Microscopy, Culture and Sensitivity",
+        name: "Urine microscopy, culture and sensitivity",
         abbreviation: "Urine MCS",
         aliases: ["Urine MCS", "Urine M/C/S", "MSU", "Midstream urine", "Urine culture", "Urine C/S"],
         keywords: ["urine", "urine infection", "uti", "bladder", "cystitis", "kidney infection", "antibiotics", "bacteria", "burning"],
@@ -783,7 +783,7 @@ const PATIENTLAB_TESTS = [
     /* ---------------- COAGULATION ---------------- */
     {
         id: "prothrombin-time-inr",
-        name: "Prothrombin Time and INR",
+        name: "Prothrombin time and INR",
         abbreviation: "PT/INR",
         aliases: ["PT", "INR", "PT/INR", "Prothrombin time", "Clotting test"],
         keywords: ["clotting", "coagulation", "bleeding", "warfarin", "anticoagulant", "blood thinner", "bruising", "coumadin"],
@@ -870,7 +870,7 @@ const PATIENTLAB_TESTS = [
     /* ---------------- TUMOUR MARKERS ---------------- */
     {
         id: "prostate-specific-antigen",
-        name: "Prostate-Specific Antigen",
+        name: "Prostate-specific antigen",
         abbreviation: "PSA",
         aliases: ["PSA", "PSA test", "Prostate test", "Total PSA"],
         keywords: ["prostate", "prostate cancer", "tumour marker", "tumor marker", "urinary symptoms", "bph"],

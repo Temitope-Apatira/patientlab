@@ -10,37 +10,37 @@
 const PATIENTLAB_CATEGORIES = [
     {
         id: "haematology",
-        name: "Full Blood Count and Haematology",
+        name: "Full blood count and haematology",
         description: "Tests that look at your blood cells, such as red cells, white cells and platelets."
     },
     {
         id: "clinical-chemistry",
-        name: "Clinical Chemistry",
+        name: "Clinical chemistry",
         description: "Tests that measure chemical substances in your blood, such as glucose."
     },
     {
         id: "electrolytes-urea-creatinine",
-        name: "Electrolytes, Urea and Creatinine",
+        name: "Electrolytes, urea and creatinine",
         description: "Tests of kidney function and the balance of salts and water in your body."
     },
     {
         id: "liver",
-        name: "Liver Function Tests",
+        name: "Liver function tests",
         description: "Tests that show whether your liver may be inflamed or damaged."
     },
     {
         id: "lipids",
-        name: "Lipid Profile",
+        name: "Lipid profile",
         description: "Tests that measure cholesterol and other fats in your blood."
     },
     {
         id: "endocrinology",
-        name: "Endocrinology and Hormones",
+        name: "Endocrinology and hormones",
         description: "Tests that measure hormones, such as those made by your thyroid gland."
     },
     {
         id: "immunology-serology",
-        name: "Immunology and Serology",
+        name: "Immunology and serology",
         description: "Tests that look for infections, antibodies and markers of the immune system."
     },
     {
@@ -60,7 +60,7 @@ const PATIENTLAB_CATEGORIES = [
     },
     {
         id: "tumour-markers",
-        name: "Tumour Markers",
+        name: "Tumour markers",
         description: "Tests for substances that can be raised in some cancers, and also in many non-cancerous conditions."
     }
 ];
