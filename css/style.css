@@ -582,6 +582,61 @@ img, svg { max-width: 100%; }
     color: var(--color-primary);
 }
 
+/* Homepage test groups (Explore laboratory tests) */
+.group-grid {
+    display: grid;
+    gap: var(--space-6);
+    grid-template-columns: minmax(0, 1fr);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.group-grid > li { margin: 0; }
+@media (min-width: 640px) {
+    .group-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) {
+    .group-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.group-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    height: 100%;
+    min-height: 10rem;
+    padding: var(--space-6);
+    border: 1px solid var(--color-primary-soft);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.group-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-sm);
+    color: var(--color-text);
+}
+.group-card__icon {
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-bottom: var(--space-2);
+    color: var(--color-primary);
+}
+.group-card__name {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: var(--leading-tight);
+    color: var(--color-primary);
+}
+.group-card:hover .group-card__name { text-decoration: underline; text-underline-offset: 0.2em; }
+.group-card__desc {
+    font-size: var(--text-sm);
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-text);
+}
+
 /* ---------- 8. CALLOUTS ---------- */
 .callout {
     display: flex;
@@ -752,69 +807,144 @@ img, svg { max-width: 100%; }
 @media (min-width: 960px) {
     .hero { padding-block: var(--space-20) var(--space-16); }
 }
+.hero__inner {
+    display: grid;
+    gap: var(--space-8);
+    align-items: center;
+}
+.hero__content { min-width: 0; }
 .hero h1 { max-width: 18ch; }
 .hero .lead { margin-bottom: var(--space-8); }
-.hero__suggestions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2);
-    margin-top: var(--space-4);
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-}
-.hero__suggestions ul { display: contents; }
-.hero__suggestions li { margin: 0; list-style: none; }
-.hero__suggestions a {
-    display: inline-block;
-    padding: var(--space-1) var(--space-3);
-    border: 1px solid var(--color-border-strong);
-    border-radius: var(--radius-pill);
-    background: var(--color-surface);
-    text-decoration: none;
-    font-weight: 500;
-}
-.hero__suggestions a:hover { border-color: var(--color-primary); }
 
-/* How it works */
-.how-steps {
+/* The illustration is decorative. Its artwork sits in the right two-thirds of
+   an 832×574 canvas with a transparent background, so we crop the empty left
+   side and keep the picture roughly square. */
+.hero__media { min-width: 0; }
+.hero__media img {
+    display: block;
+    width: 100%;
+    max-width: 24rem;
+    height: auto;
+    aspect-ratio: 600 / 574;
+    object-fit: cover;
+    object-position: 100% 50%;
+    pointer-events: none;
+}
+
+/* Below 960px the text column is flattened so the illustration can sit
+   between the supporting text and the search form. Spacing comes from the
+   elements' own margins rather than the grid gap. */
+@media (max-width: 959px) {
+    .hero__inner { gap: 0; }
+    .hero__content { display: contents; }
+    /* 8px here + the image's own transparent top (14.6% of its height) minus
+       the -2rem pull below gives roughly 26–30px of visible space between the
+       paragraph and the artwork at mobile widths. */
+    .hero .lead { order: 1; margin-bottom: var(--space-2); }
+    .hero__media { order: 2; }
+    .hero__media img { margin: -2rem auto -1rem; }   /* trims the image's transparent top and bottom */
+    .hero .search-form { order: 3; }
+}
+
+/* Mobile: the hero button takes its own full-width row under the search field.
+   Centring, the 52px height and the 12px gap come from the existing button
+   and search-form styles. */
+@media (max-width: 639px) {
+    .hero .search-form .btn { flex: 1 1 100%; }
+}
+
+@media (min-width: 960px) {
+    .hero__inner {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-12);
+    }
+    .hero__media img { max-width: none; margin: 0; }
+}
+
+/* How PatientLab works */
+.step-grid {
     display: grid;
     gap: var(--space-6);
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    grid-template-columns: minmax(0, 1fr);
     list-style: none;
     padding: 0;
     margin: 0;
-    counter-reset: how;
 }
-.how-steps li { margin: 0; counter-increment: how; }
-.how-steps li::before {
-    content: counter(how);
-    display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    margin-bottom: var(--space-4);
-    border-radius: 50%;
-    background: var(--color-primary-soft);
-    color: var(--color-primary-hover);
+@media (min-width: 768px) {
+    .step-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .step-card { min-height: 12.5rem; }
+}
+.step-card {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: var(--space-6);
+    border: 1px solid var(--color-primary-soft);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+}
+.step-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+.step-card__icon {
+    width: 1.75rem;
+    height: 1.75rem;
+    color: var(--color-primary);
+}
+.step-card__number {
+    font-size: var(--text-xl);
     font-weight: 700;
+    line-height: 1;
+    color: var(--color-primary);
 }
-.how-steps h3 { margin-bottom: var(--space-2); }
-.how-steps p { color: var(--color-text-muted); margin: 0; }
+.step-card__title {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-lg);
+    font-weight: 600;
+}
+.step-card__desc {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    color: var(--color-text-muted);
+}
 
 /* Guide cards (Preparation / Results on homepage) */
+.guide-grid {
+    display: grid;
+    gap: var(--space-6);
+    grid-template-columns: minmax(0, 1fr);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.guide-grid > li { margin: 0; }
+@media (min-width: 768px) {
+    .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .guide-card {
     display: flex;
     flex-direction: column;
     height: 100%;
-    padding: var(--space-8);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    border: 1px solid var(--color-primary-soft);
+    border-radius: var(--radius);
     background: var(--color-surface);
 }
-.guide-card h3 { font-size: var(--text-xl); }
-.guide-card ul { color: var(--color-text-muted); }
-.guide-card .btn { margin-top: auto; align-self: flex-start; }
+.guide-card__title {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-xl);
+}
+.guide-card__desc {
+    margin-bottom: var(--space-4);
+    font-size: var(--text-base);
+    color: var(--color-text-muted);
+}
+.guide-card__link { margin-top: auto; align-self: flex-start; }
 
 /* Article links */
 .article-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); }
@@ -989,30 +1119,67 @@ img, svg { max-width: 100%; }
 /* ---------- 12. FOOTER ---------- */
 .site-footer {
     margin-top: var(--space-16);
-    padding-block: var(--space-12) var(--space-8);
-    background: var(--color-surface-muted);
-    border-top: 1px solid var(--color-border);
+    padding-block: var(--space-10);
+    background: var(--color-primary);
+    color: #fff;
     font-size: var(--text-base);
 }
 .section + .site-footer, .section--muted + .site-footer { margin-top: 0; }
+/* The footer follows <main>, not a section, so the rule above never matches.
+   When the page ends with a muted section (the homepage guides), drop the gap
+   so no strip of page background shows between two muted blocks. */
+main:has(> .section--muted:last-child) + .site-footer { margin-top: 0; }
+
+/* Text on the blue footer: white for main text, soft blue (7.1:1) for supporting text */
+.site-footer h2 { color: #fff; font-size: var(--text-base); font-weight: 600; margin-bottom: var(--space-2); }
+.site-footer p { color: var(--color-primary-soft); }
+.site-footer a { color: #fff; }
+.site-footer a:hover { color: #fff; }
+.site-footer :focus-visible { box-shadow: 0 0 0 2px var(--color-primary), 0 0 0 4px #fff; }
+
 .site-footer__top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+    display: grid;
     gap: var(--space-8);
     padding-bottom: var(--space-8);
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid rgba(216, 229, 240, 0.25);
 }
-.site-footer__about p { color: var(--color-text-muted); max-width: 36ch; margin: var(--space-3) 0 0; }
-.brand--footer { font-size: var(--text-md); }
-.site-footer__links { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2) var(--space-8); grid-template-columns: repeat(2, auto); }
-.site-footer__links li { margin: 0; }
-.site-footer__links a { color: var(--color-text); text-decoration: none; }
-.site-footer__links a:hover { color: var(--color-primary); text-decoration: underline; }
+@media (min-width: 768px) {
+    .site-footer__top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-12); }
+}
+.site-footer__brand p,
+.site-footer__about p { max-width: 44ch; margin: var(--space-3) 0 0; }
+.site-footer__about p { margin-top: 0; }
+
+.brand--footer { font-size: var(--text-md); color: #fff; }
+.brand--footer:hover { color: #fff; }
+.brand--footer .brand__mark { color: #fff; }
+.brand--footer .brand__mark path { stroke: var(--color-primary); }
+
 .site-footer__disclaimer { padding-top: var(--space-8); max-width: 80ch; }
-.site-footer__disclaimer h2 { font-size: var(--text-base); margin-bottom: var(--space-2); }
-.site-footer__disclaimer p { color: var(--color-text-muted); font-size: var(--text-sm); }
-.site-footer__copyright { color: var(--color-text-muted); font-size: var(--text-sm); margin: var(--space-6) 0 0; }
+.site-footer__disclaimer p { font-size: var(--text-sm); }
+
+.site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid rgba(216, 229, 240, 0.25);
+}
+.site-footer__copyright { font-size: var(--text-sm); margin: 0; }
+.site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: var(--text-sm);
+}
+.site-footer__links li { margin: 0; }
+.site-footer__links a { text-decoration: none; }
+.site-footer__links a:hover { text-decoration: underline; }
 
 /* ---------- 13. UTILITIES ---------- */
 .visually-hidden {

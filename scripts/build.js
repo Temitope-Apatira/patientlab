@@ -128,13 +128,7 @@ tests.forEach((t) => {
 });
 
 // Main pages
-buildPage("index.html", "home", {
-    "popular-tests": tests
-        .filter((t) => t.popular)
-        .map((t) => T.testCard(t, categoriesById[t.category], "", 3))
-        .join("\n"),
-    "categories": usedCategories.map(({ category, count }) => T.categoryCard(category, count, "")).join("\n")
-});
+buildPage("index.html", "home");
 buildPage("tests.html", "tests", {
     "category-filters": T.categoryChips(usedCategories, tests.length),
     "test-list": tests.map((t) => T.testCard(t, categoriesById[t.category], "", 2)).join("\n")
