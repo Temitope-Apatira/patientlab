@@ -21,19 +21,41 @@
    ============================================================ */
 
 /* ---------- 1. TOKENS ---------- */
-:root {
-    /* Colour: calm clinical greens. All text colours meet WCAG AA on white. */
-    --color-primary: #246b55;          /* 6.3:1 on white */
-    --color-primary-hover: #1a4f3f;
-    --color-primary-soft: #e7f1ed;
-    --color-primary-softer: #f3f8f6;
 
-    --color-bg: #ffffff;
-    --color-surface-muted: #f6f9f8;
-    --color-text: #1d2a26;
-    --color-text-muted: #4d5c57;       /* 6.9:1 on white */
-    --color-border: #dbe6e1;
-    --color-border-strong: #b9cbc4;
+/* Inter, served from this site (no third-party requests).
+   fonts/inter/InterVariable-latin.woff2 is a subset of InterVariable.woff2
+   from the official Inter 4.1 release (SIL Open Font License, see
+   fonts/inter/LICENSE.txt): weights 400–700, optical size axis kept,
+   Latin + Latin-1 + punctuation + superscripts (for units like ×10⁹/L).
+   Made with fontTools:
+     fonttools varLib.instancer InterVariable.woff2 wght=400:700 -o inst.ttf
+     pyftsubset inst.ttf --flavor=woff2 --layout-features='kern,liga,calt,ccmp,locl,mark,mkmk,tnum,case,sups'
+       --unicodes='U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2070-209F,U+20AC,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF,U+FFFD' */
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("../fonts/inter/InterVariable-latin.woff2") format("woff2");
+}
+
+:root {
+    /* Colour: calm clinical blues. Contrast ratios are against white
+       unless noted; all text pairings meet WCAG AA (4.5:1). */
+    --color-primary: #244b70;          /* 9.1:1 */
+    --color-primary-hover: #1b3a57;    /* 11.7:1 */
+    --color-primary-soft: #d8e5f0;     /* primary text on it: 7.1:1 */
+    --color-primary-softer: #ebf2f8;
+
+    --color-bg: #f4f7fa;               /* page background */
+    --color-surface: #ffffff;          /* cards, header, inputs, buttons */
+    --color-surface-muted: #eaf0f6;    /* table headings, muted panels */
+    --color-text: #303944;             /* 10.9:1 on the page background */
+    --color-text-muted: #526170;       /* 5.9:1 on the page background */
+    --color-text-placeholder: #66737f; /* 4.9:1 */
+    --color-border: #d9e2eb;
+    --color-border-strong: #b5c4d2;
+    --color-border-input: #75879a;     /* 3:1 or more on white and the page background */
 
     --color-caution-bg: #fdf6e7;
     --color-caution-border: #ecd9a8;
@@ -46,7 +68,7 @@
     --focus-ring: 0 0 0 3px #ffffff, 0 0 0 5px var(--color-primary);
 
     /* Typography */
-    --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-sans: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --text-xs: 0.8125rem;
     --text-sm: 0.875rem;
     --text-base: 1rem;
@@ -58,25 +80,30 @@
     --leading-tight: 1.2;
     --leading-normal: 1.6;
 
-    /* Spacing (4px base) */
-    --space-1: 0.25rem;
-    --space-2: 0.5rem;
-    --space-3: 0.75rem;
-    --space-4: 1rem;
-    --space-5: 1.25rem;
-    --space-6: 1.5rem;
-    --space-8: 2rem;
-    --space-10: 2.5rem;
-    --space-12: 3rem;
-    --space-16: 4rem;
-    --space-20: 5rem;
+    /* Spacing: an 8px system. The even steps (--space-2, -4, -6, -8 …)
+       are the 8px grid: 8, 16, 24, 32px and so on. The odd steps (4, 12,
+       20px) are half-steps for small details only, such as badge padding
+       and tight gaps inside a component. New layout spacing uses the
+       even steps. */
+    --space-1: 0.25rem;   /*  4px  half-step */
+    --space-2: 0.5rem;    /*  8px */
+    --space-3: 0.75rem;   /* 12px  half-step */
+    --space-4: 1rem;      /* 16px */
+    --space-5: 1.25rem;   /* 20px  half-step */
+    --space-6: 1.5rem;    /* 24px */
+    --space-8: 2rem;      /* 32px */
+    --space-10: 2.5rem;   /* 40px */
+    --space-12: 3rem;     /* 48px */
+    --space-16: 4rem;     /* 64px */
+    --space-20: 5rem;     /* 80px */
 
     /* Shape */
     --radius-sm: 6px;
     --radius: 12px;
     --radius-lg: 16px;
     --radius-pill: 999px;
-    --shadow-sm: 0 1px 2px rgba(16, 40, 32, 0.06);
+    --shadow-sm: 0 1px 2px rgba(20, 45, 70, 0.06);
+    --shadow-header: 0 1px 3px rgba(20, 45, 70, 0.06);
 
     --container: 1120px;
     --container-narrow: 760px;
@@ -116,7 +143,7 @@ h1, h2, h3, h4 {
     letter-spacing: -0.01em;
 }
 
-h1 { font-size: var(--text-3xl); letter-spacing: -0.02em; }
+h1 { font-size: var(--text-3xl); }
 h2 { font-size: var(--text-2xl); }
 h3 { font-size: var(--text-lg); }
 
@@ -224,7 +251,7 @@ img, svg { max-width: 100%; }
 
 .site-header {
     border-bottom: 1px solid var(--color-border);
-    background: var(--color-bg);
+    background: var(--color-surface);
 }
 
 .site-header__inner {
@@ -256,7 +283,7 @@ img, svg { max-width: 100%; }
     padding: var(--space-2) var(--space-3);
     border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-sm);
-    background: var(--color-bg);
+    background: var(--color-surface);
     color: var(--color-text);
     font: inherit;
     font-size: var(--text-sm);
@@ -327,7 +354,7 @@ img, svg { max-width: 100%; }
 }
 .btn--primary { background: var(--color-primary); color: #fff; }
 .btn--primary:hover { background: var(--color-primary-hover); color: #fff; }
-.btn--secondary { background: var(--color-bg); color: var(--color-primary); border-color: var(--color-border-strong); }
+.btn--secondary { background: var(--color-surface); color: var(--color-primary); border-color: var(--color-border-strong); }
 .btn--secondary:hover { border-color: var(--color-primary); color: var(--color-primary-hover); }
 .btn--text {
     min-height: auto;
@@ -374,14 +401,14 @@ img, svg { max-width: 100%; }
     width: 100%;
     min-height: 3.25rem;
     padding: var(--space-3) var(--space-4) var(--space-3) 3rem;
-    border: 1px solid var(--color-border-strong);
+    border: 1px solid var(--color-border-input);
     border-radius: var(--radius-pill);
-    background: var(--color-bg);
+    background: var(--color-surface);
     color: var(--color-text);
     font: inherit;
     font-size: var(--text-md);
 }
-.search-field input::placeholder { color: #6b7a75; }
+.search-field input::placeholder { color: var(--color-text-placeholder); }
 .search-field input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-soft); }
 
 .search-form .btn { min-height: 3.25rem; padding-inline: var(--space-6); }
@@ -422,7 +449,7 @@ img, svg { max-width: 100%; }
     padding: var(--space-2) var(--space-4);
     border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-pill);
-    background: var(--color-bg);
+    background: var(--color-surface);
     color: var(--color-text);
     font: inherit;
     font-size: var(--text-sm);
@@ -443,7 +470,7 @@ img, svg { max-width: 100%; }
 
 /* ---------- 7. CARDS ---------- */
 .card {
-    background: var(--color-bg);
+    background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
     padding: var(--space-6);
@@ -454,7 +481,7 @@ img, svg { max-width: 100%; }
     position: relative;
     display: flex;
     flex-direction: column;
-    background: var(--color-bg);
+    background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
     padding: var(--space-5) var(--space-6) var(--space-6);
@@ -520,7 +547,7 @@ img, svg { max-width: 100%; }
     padding: var(--space-5) var(--space-6);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
-    background: var(--color-bg);
+    background: var(--color-surface);
     color: var(--color-text);
     text-decoration: none;
     transition: border-color 0.15s ease;
@@ -565,6 +592,7 @@ img, svg { max-width: 100%; }
     margin-bottom: var(--space-6);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
+    background: var(--color-surface);
 }
 .data-table {
     width: 100%;
@@ -724,7 +752,7 @@ img, svg { max-width: 100%; }
     padding: var(--space-1) var(--space-3);
     border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-pill);
-    background: var(--color-bg);
+    background: var(--color-surface);
     text-decoration: none;
     font-weight: 500;
 }
@@ -764,7 +792,7 @@ img, svg { max-width: 100%; }
     padding: var(--space-8);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
-    background: var(--color-bg);
+    background: var(--color-surface);
 }
 .guide-card h3 { font-size: var(--text-xl); }
 .guide-card ul { color: var(--color-text-muted); }
@@ -781,7 +809,7 @@ img, svg { max-width: 100%; }
     padding: var(--space-4) var(--space-5);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
-    background: var(--color-bg);
+    background: var(--color-surface);
     color: var(--color-text);
     font-weight: 600;
     text-decoration: none;
@@ -851,7 +879,7 @@ img, svg { max-width: 100%; }
     margin: 0 0 var(--space-6);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
-    background: var(--color-surface-muted);
+    background: var(--color-surface);
 }
 @media (min-width: 640px) {
     .glance { grid-template-columns: auto auto 1fr; gap: var(--space-8); }
@@ -871,7 +899,7 @@ img, svg { max-width: 100%; }
     padding: var(--space-5) var(--space-6);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
-    background: var(--color-surface-muted);
+    background: var(--color-surface);
     margin-bottom: var(--space-10);
 }
 .toc h2 { font-size: var(--text-base); margin-bottom: var(--space-3); }

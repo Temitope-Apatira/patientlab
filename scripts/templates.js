@@ -287,8 +287,9 @@ ${test.abnormal.map((a) => `    <div><dt>${esc(a.finding)}</dt><dd>${esc(a.meani
     <meta property="og:site_name" content="PatientLab">
     <meta property="og:title" content="${esc(testDisplayName(test))} | PatientLab">
     <meta property="og:description" content="${esc(description)}">
-    <meta name="theme-color" content="#246b55">
+    <meta name="theme-color" content="#244b70">
     <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="${base}fonts/inter/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="${base}css/style.css">
     <script>document.documentElement.classList.add("js");</script>
     <script type="application/ld+json">${jsonLd}</script>
