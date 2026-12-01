@@ -125,6 +125,13 @@ html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: var(--space-6);
 }
+/* With JavaScript the header is sticky (see section 4), so anchor targets
+   and focused elements need clearing below it (64px, 72px from 960px)
+   plus the usual 24px gap. */
+html.js { scroll-padding-top: calc(4rem + var(--space-6)); }
+@media (min-width: 960px) {
+    html.js { scroll-padding-top: calc(4.5rem + var(--space-6)); }
+}
 
 body {
     margin: 0;
@@ -262,10 +269,17 @@ img, svg { max-width: 100%; }
    8px grid: 64px tall on small screens, 72px from 960px. */
 .site-header {
     position: relative;
-    z-index: 10;
+    z-index: 50;                        /* below the skip link (100) */
     background: var(--color-surface);
     border-bottom: 1px solid var(--color-border);
     box-shadow: var(--shadow-header);
+}
+
+/* Sticky only once JavaScript has run: without it the small-screen
+   links stay visible and the header is several rows tall. */
+.js .site-header {
+    position: sticky;
+    top: 0;
 }
 
 .site-header__inner {
@@ -280,15 +294,10 @@ img, svg { max-width: 100%; }
 .brand {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-2);
-    color: var(--color-text);
-    font-weight: 700;
-    font-size: var(--text-lg);
     text-decoration: none;
-    letter-spacing: -0.01em;
 }
-.brand:hover { color: var(--color-text); }
-.brand__mark { width: 2rem; height: 2rem; color: var(--color-primary); }
+/* Logo files are 240 × 64; height sets the size, width follows. */
+.brand__logo { display: block; width: auto; height: 2.5rem; }
 
 .nav-toggle {
     display: inline-flex;
@@ -346,7 +355,17 @@ img, svg { max-width: 100%; }
         padding: var(--space-2) 0 var(--space-4);
         border-top: 1px solid var(--color-border);
     }
-    .js .site-nav.is-open { display: block; }
+    /* The header is sticky, so a tall open menu scrolls inside itself
+       rather than running off a short screen. */
+    .js .site-nav.is-open {
+        display: block;
+        max-height: calc(100vh - 4rem);
+        max-height: calc(100dvh - 4rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+    /* Keep the logo row 64px tall when the open menu wraps below it */
+    .js .site-header .brand { min-height: calc(4rem - 1px); }
     .js .site-nav ul { flex-direction: column; gap: var(--space-1); }
     .js .site-nav a {
         display: flex;
@@ -1278,11 +1297,6 @@ main:has(> .section--muted:last-child) + .site-footer { margin-top: 0; }
 .site-footer__brand p,
 .site-footer__about p { max-width: 44ch; margin: var(--space-3) 0 0; }
 .site-footer__about p { margin-top: 0; }
-
-.brand--footer { font-size: var(--text-md); color: #fff; }
-.brand--footer:hover { color: #fff; }
-.brand--footer .brand__mark { color: #fff; }
-.brand--footer .brand__mark path { stroke: var(--color-primary); }
 
 .site-footer__disclaimer { padding-top: var(--space-8); max-width: 80ch; }
 .site-footer__disclaimer p { font-size: var(--text-sm); }
