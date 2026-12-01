@@ -123,7 +123,12 @@
 
 html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: var(--space-6);
+    /* Keeps anchor targets and focused elements clear of the sticky
+       header (64px, 72px from 960px) with the usual 24px gap. */
+    scroll-padding-top: calc(4rem + var(--space-6));
+}
+@media (min-width: 960px) {
+    html { scroll-padding-top: calc(4.5rem + var(--space-6)); }
 }
 
 body {
@@ -259,10 +264,12 @@ img, svg { max-width: 100%; }
 .skip-link:focus { top: var(--space-4); color: #fff; }
 
 /* Shared header (markup in scripts/templates.js). Sizes follow the
-   8px grid: 64px tall on small screens, 72px from 960px. */
+   8px grid: 64px tall on small screens, 72px from 960px.
+   Sticky: stays at the top while scrolling, below the skip link (z-index 100). */
 .site-header {
-    position: relative;
-    z-index: 10;
+    position: sticky;
+    top: 0;
+    z-index: 50;
     background: var(--color-surface);
     border-bottom: 1px solid var(--color-border);
     box-shadow: var(--shadow-header);
@@ -288,7 +295,8 @@ img, svg { max-width: 100%; }
     letter-spacing: -0.01em;
 }
 .brand:hover { color: var(--color-text); }
-.brand__mark { width: 2rem; height: 2rem; color: var(--color-primary); }
+/* Logo files are 240 × 64; height sets the size, width follows. */
+.brand__logo { display: block; width: auto; height: 2.5rem; }
 
 .nav-toggle {
     display: inline-flex;
@@ -346,7 +354,16 @@ img, svg { max-width: 100%; }
         padding: var(--space-2) 0 var(--space-4);
         border-top: 1px solid var(--color-border);
     }
-    .js .site-nav.is-open { display: block; }
+    /* The header is sticky, so a tall open menu scrolls inside itself
+       rather than running off a short screen. */
+    .js .site-nav.is-open {
+        display: block;
+        max-height: calc(100vh - 4rem);
+        max-height: calc(100dvh - 4rem);
+        overflow-y: auto;
+    }
+    /* Keep the logo row 64px tall when the open menu wraps below it */
+    .js .brand { min-height: calc(4rem - 1px); }
     .js .site-nav ul { flex-direction: column; gap: var(--space-1); }
     .js .site-nav a {
         display: flex;
@@ -1281,8 +1298,6 @@ main:has(> .section--muted:last-child) + .site-footer { margin-top: 0; }
 
 .brand--footer { font-size: var(--text-md); color: #fff; }
 .brand--footer:hover { color: #fff; }
-.brand--footer .brand__mark { color: #fff; }
-.brand--footer .brand__mark path { stroke: var(--color-primary); }
 
 .site-footer__disclaimer { padding-top: var(--space-8); max-width: 80ch; }
 .site-footer__disclaimer p { font-size: var(--text-sm); }

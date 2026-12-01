@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">PatientLab</title>
+  <rect width="64" height="64" rx="14" fill="#244B70"/><g transform="translate(3.2 1.6) scale(0.9)"><path d="M4.5 38C7 52 19 60 33 60C48.5 60 58.6 47.5 60 15.5C58.4 44 48.5 55.5 33 55.5C21 55.5 10 50 4.5 38Z" fill="#D8E5F0"/><path d="M22.4 30C26 28 28.5 32 32 30C35.5 28 38 32 41.6 30L46.43 40.5Q48.5 45 43.5 45H20.5Q15.5 45 17.57 40.5Z" fill="#D8E5F0"/><path d="M32 32.8C30.3 35.3 29.1 37.1 29.1 38.6A2.9 2.9 0 0 0 34.9 38.6C34.9 37.1 33.7 35.3 32 32.8Z" fill="#FFFFFF" stroke="#244B70" stroke-width="2" stroke-linejoin="round"/><path d="M26.5 7V21L17.57 40.5Q15.5 45 20.5 45H43.5Q48.5 45 46.43 40.5L37.5 21V7M23 7H41" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

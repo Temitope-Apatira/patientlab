@@ -58,11 +58,16 @@ function testDisplayName(test) {
     return test.abbreviation ? `${test.name} (${test.abbreviation})` : test.name;
 }
 
+/* ---------- logo (files and usage notes in assets/brand/README.md) ---------- */
+
+// The image's alt text gives the home link its accessible name.
+function brandLogo(base, file) {
+    return `<img class="brand__logo" src="${base}assets/brand/${file}" alt="PatientLab" width="240" height="64">`;
+}
+
 /* ---------- icons (decorative, hidden from screen readers) ---------- */
 
 const ICONS = {
-    logo:
-        '<svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M13 8.5h6M14.2 8.5v8.6l-4.6 7a1.4 1.4 0 0 0 1.2 2.2h10.4a1.4 1.4 0 0 0 1.2-2.2l-4.6-7V8.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.6 21.5h8.8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>',
     menu:
         '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     arrow:
@@ -82,7 +87,7 @@ function header(activeKey, base) {
     return `<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
     <div class="container site-header__inner">
-        <a class="brand" href="${base}index.html">${ICONS.logo}<span>PatientLab</span></a>
+        <a class="brand" href="${base}index.html">${brandLogo(base, "patientlab-logo.svg")}</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
             ${ICONS.menu}<span>Menu</span>
         </button>
@@ -104,7 +109,7 @@ function footer(base) {
     <div class="container">
         <div class="site-footer__top">
             <div class="site-footer__brand">
-                <a class="brand brand--footer" href="${base}index.html">${ICONS.logo}<span>PatientLab</span></a>
+                <a class="brand brand--footer" href="${base}index.html">${brandLogo(base, "patientlab-logo-white.svg")}</a>
                 <p>Clear, trustworthy information about laboratory tests, written for patients.</p>
             </div>
             <div class="site-footer__about">
@@ -127,6 +132,20 @@ ${links}
         </div>
     </div>
 </footer>`;
+}
+
+/* ---------- favicons and app icons (all pages) ---------- */
+
+// Favicons and app icons. Paths are relative so they work under the
+// GitHub Pages project path (/patientlab/) and when opened from disk.
+function iconLinks(base) {
+    const dir = `${base}assets/brand/favicon`;
+    return [
+        `<link rel="icon" href="${dir}/favicon.ico" sizes="32x32">`,
+        `<link rel="icon" href="${dir}/favicon.svg" type="image/svg+xml">`,
+        `<link rel="apple-touch-icon" href="${dir}/apple-touch-icon.png">`,
+        `<link rel="manifest" href="${dir}/site.webmanifest">`
+    ].map((l) => "    " + l).join("\n");
 }
 
 /* ---------- social sharing image (all pages) ---------- */
@@ -324,7 +343,7 @@ ${test.abnormal.map((a) => `    <div><dt>${esc(a.finding)}</dt><dd>${esc(a.meani
     <meta property="og:description" content="${esc(description)}">
 ${socialMeta().split("\n").map((l) => "    " + l).join("\n")}
     <meta name="theme-color" content="#244b70">
-    <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
+${iconLinks(base)}
     <link rel="preload" href="${base}fonts/inter/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="${base}css/style.css">
     <script>document.documentElement.classList.add("js");</script>
