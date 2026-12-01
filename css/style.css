@@ -796,6 +796,84 @@ img, svg { max-width: 100%; }
     place-items: center;
 }
 
+/* Step diagram (e.g. the fasting timeline on the Preparation guide).
+   Mobile first: stacked rows, picture left and text right, joined by a
+   vertical line. From 640px: four columns joined by a horizontal line.
+   The pictures are decorative; the ordered list carries the sequence. */
+.timeline { margin: var(--space-8) 0; }
+.timeline__steps {
+    --timeline-image: 4rem;   /* 64px */
+    --timeline-gap: var(--space-4);
+    display: grid;
+    gap: var(--timeline-gap);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.timeline__step {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--timeline-image) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-4);
+    margin: 0;
+}
+.timeline__image {
+    grid-row: 1 / span 2;
+    width: var(--timeline-image);
+    height: var(--timeline-image);
+}
+.timeline__label {
+    margin: var(--space-2) 0 var(--space-1);
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: var(--leading-tight);
+    color: var(--color-text);
+}
+.timeline__text {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+}
+.timeline__step:not(:last-child)::after {   /* connecting line */
+    content: "";
+    position: absolute;
+    left: calc(var(--timeline-image) / 2 - 1px);
+    top: calc(var(--timeline-image) + var(--space-1));
+    bottom: calc(var(--space-1) - var(--timeline-gap));
+    width: 2px;
+    background: var(--color-border-strong);
+}
+.timeline figcaption {
+    margin-top: var(--space-6);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+}
+
+@media (min-width: 640px) {
+    .timeline__steps {
+        --timeline-image: 5rem;   /* 80px */
+        --timeline-gap: var(--space-6);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .timeline__step {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        justify-items: center;
+        align-content: start;
+        text-align: center;
+    }
+    .timeline__image { grid-row: auto; }
+    .timeline__label { margin-top: var(--space-3); }
+    .timeline__step:not(:last-child)::after {
+        top: calc(var(--timeline-image) / 2 - 1px);
+        bottom: auto;
+        left: calc(50% + var(--timeline-image) / 2 + var(--space-2));
+        width: calc(100% + var(--timeline-gap) - var(--timeline-image) - var(--space-4));
+        height: 2px;
+    }
+}
+
 /* ---------- 11. PAGE-SPECIFIC SECTIONS ---------- */
 
 /* Homepage hero */
