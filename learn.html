@@ -9,6 +9,14 @@
     <meta property="og:site_name" content="PatientLab">
     <meta property="og:title" content="Common questions about laboratory tests | PatientLab">
     <meta property="og:description" content="Clear answers to the questions patients ask most often about laboratory tests.">
+    <!-- build:social -->
+    <meta property="og:image" content="https://temitope-apatira.github.io/patientlab/assets/illustrations/social-patientlab.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PatientLab: understand your lab tests before you take them. Illustration of a microscope, blood sample tubes and a lab test checklist.">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- /build:social -->
     <meta name="theme-color" content="#244b70">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preload" href="fonts/inter/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,10 +47,15 @@
 
     <main id="main">
         <div class="container container--narrow">
-            <header class="page-header">
-                <p class="eyebrow">Learn</p>
-                <h1>Common questions about laboratory tests</h1>
-                <p class="lead">Short, clear answers to the questions patients ask most often, from fasting to rejected samples.</p>
+            <header class="page-header page-header--illustrated">
+                <div class="page-header__text">
+                    <p class="eyebrow">Learn</p>
+                    <h1>Common questions about laboratory tests</h1>
+                    <p class="lead">Short, clear answers to the questions patients ask most often, from fasting to rejected samples.</p>
+                </div>
+                <div class="page-header__media">
+                    <img src="assets/illustrations/scene-learn.webp" alt="" width="1200" height="800" decoding="async">
+                </div>
             </header>
 
             <nav class="toc" aria-labelledby="toc-title">
@@ -130,6 +143,27 @@
                         <li><strong>Delay.</strong> Some substances change if the sample takes too long to reach the laboratory.</li>
                         <li><strong>Leaking or contaminated containers.</strong></li>
                     </ul>
+
+                    <figure class="timeline timeline--set">
+                        <ul class="timeline__steps">
+                            <li class="timeline__step">
+                                <img class="timeline__image" src="assets/illustrations/diagram-rejected-label.svg" alt="" width="160" height="160" loading="lazy" decoding="async">
+                                <p class="timeline__label">Labelling problems</p>
+                                <p class="timeline__text">Missing or mismatched details mean the sample can't be matched to you.</p>
+                            </li>
+                            <li class="timeline__step">
+                                <img class="timeline__image" src="assets/illustrations/diagram-rejected-underfilled.svg" alt="" width="160" height="160" loading="lazy" decoding="async">
+                                <p class="timeline__label">Too little blood</p>
+                                <p class="timeline__text">Some tubes must be filled to an exact line.</p>
+                            </li>
+                            <li class="timeline__step">
+                                <img class="timeline__image" src="assets/illustrations/diagram-rejected-damaged.svg" alt="" width="160" height="160" loading="lazy" decoding="async">
+                                <p class="timeline__label">Damaged or clotted</p>
+                                <p class="timeline__text">Damaged red cells or clots can change some results.</p>
+                            </li>
+                        </ul>
+                        <figcaption>Common reasons a sample can't be tested. A rejected sample is rarely anything you did wrong.</figcaption>
+                    </figure>
                     <p>Rejecting a sample protects you from receiving a misleading result. If you are asked to give another sample, it's because the laboratory wants your result to be accurate.</p>
                 </article>
             </div>

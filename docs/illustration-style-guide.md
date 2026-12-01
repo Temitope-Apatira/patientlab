@@ -27,16 +27,17 @@ Use **a detailed scene to welcome readers into a page, and flat vectors wherever
 | Location | Style | Subject |
 |---|---|---|
 | Homepage hero (exists) | Editorial | Microscope, blood tubes, "Lab Test" clipboard |
-| Preparation guide: page header | Editorial | Request form, glass of water, clock, rolled-up sleeve |
-| Results guide: page header | Editorial | A printed report with a magnifier and a soft range bar |
-| Learn page: page header | Editorial | A relaxed seated patient being cared for (no needle close-up) |
-| Sharing preview image | Editorial | A wide version of the hero composition |
+| Preparation guide: page header (**built**: `scene-preparation.webp`) | Editorial | Clipboard checklist, glass of water, wall clock |
+| Results guide: page header (**built**: `scene-results.webp`) | Editorial | A printed report with a magnifier and soft range bars |
+| Learn page: page header (**built**: `scene-learn.webp`) | Editorial | A healthcare professional and a patient talking across a desk, with a report between them (no procedure) |
+| Sharing preview image (**built**: `social-patientlab.jpg`, not yet linked from pages) | Editorial | Logo, the homepage headline and the hero artwork |
 | Preparation guide: Fasting (**built**) | Flat step diagram | Timeline: evening meal, overnight, water allowed, morning test |
-| Preparation guide: Midstream urine | Flat diagram | 3 steps: start passing urine into the toilet, collect the middle part, finish into the toilet. Abstract, no anatomy |
-| Results guide: Reference intervals | Flat diagram | Range bar or soft curve showing most healthy people inside the interval, and some outside. No numbers |
-| Learn page: Rejected samples | Flat diagram | Unlabelled tube, under-filled tube, clotted or damaged sample |
-| Test page header (one per test) | Flat spot | A unique subject per test, e.g. kidneys for U&E, a liver for LFT |
-| Explore tests: no matching tests | Flat spot | A magnifier over an empty tube rack |
+| Preparation guide: Midstream urine (**built**) | Flat step diagram | 3 steps: start passing urine into the toilet, collect the middle part, finish and close. Abstract, no anatomy |
+| Results guide: Reference intervals (**built**) | Flat wide diagram + mobile version | Bell curve with the reference interval shaded; dots for healthy people, a few outside. No numbers |
+| Results guide: Interpreted in context (**built**) | Flat picture set | Symptoms and history, medicines, previous results, other tests |
+| Learn page: Rejected samples (**built**) | Flat picture set | Labelling problem, too little blood, damaged or clotted sample |
+| Test page header, one per test (**built**: `test-<id>.svg`) | Flat spot | A unique subject per test, e.g. kidneys for U&E, a liver for LFT. Added by the build only when the file exists |
+| Explore tests: no matching tests (**built**: `spot-no-results.svg`) | Flat spot | A magnifier over an empty tube rack |
 
 ### Step diagrams
 
@@ -58,9 +59,22 @@ Rules:
 
 - Each step is an `<li>` containing the picture (`alt=""`), a label (`<p class="timeline__label">`) and a short description (`<p class="timeline__text">`). The labels aren't headings, so the page's heading order stays the same.
 - A picture never carries information that isn't in the step's text.
-- From 640px: steps sit in equal columns with 80px pictures, text centred below and a horizontal connecting line. Below 640px: stacked rows with 64px pictures on the left and a vertical connecting line.
+- From 768px: steps sit in equal columns with 80px pictures, text centred below and a horizontal connecting line. Below 768px: stacked rows with 64px pictures on the left and a vertical connecting line. (768px rather than 640px, because four columns are too narrow for the descriptions at 640px.)
 - The connecting line is decorative, in `#B5C4D2`. The list order carries the sequence.
 - The caption explains the diagram's limits, for example "Your healthcare provider or laboratory will tell you…".
+
+### Picture sets
+
+A **picture set** uses the step-diagram layout for items that are *not* a sequence, for example the reasons a sample is rejected. Use a `<ul>` instead of an `<ol>` and add the `timeline--set` modifier, which removes the connecting line:
+
+```html
+<figure class="timeline timeline--set">
+    <ul class="timeline__steps"> … </ul>
+    <figcaption> … </figcaption>
+</figure>
+```
+
+From 768px, steps and sets show as many equal columns as they have items.
 
 ### Rules for placement
 
@@ -125,6 +139,19 @@ The test guides say **tube cap colours vary between manufacturers**, so illustra
 
 The hero's purple and yellow caps are acceptable because the homepage illustration is decorative.
 
+### Skin tones (people only)
+
+People need natural skin colours, which the core palette doesn't cover. Use only these, and vary them across the set:
+
+| Tone | Colour |
+|---|---|
+| Light | `#F2D3BD` |
+| Medium light | `#D9A47E` |
+| Medium deep | `#A8714B` |
+| Deep | `#6B4430` |
+
+Hair uses deep navy (`#1B3A57`) or the text grey (`#303944`). Facial features use `#303944`.
+
 ### Gradients
 
 - **Flat vectors: no gradients.** Use solid fills only.
@@ -173,6 +200,7 @@ The hero's purple and yellow caps are acceptable because the homepage illustrati
 - **Flat vectors:** the fewest shapes that make the subject clear. A good test is to shrink it to 72px: it should still read.
 - **Editorial scenes:** moderate detail, like the hero. Clipboards have ruled lines, tubes have labels and microscopes have knobs. Avoid photorealism, fine textures and clutter.
 - **No text inside images.** Use abstract lines for writing on forms and labels. The hero's "Lab Test" heading is an accepted exception; don't repeat it.
+- **Exception: the sharing preview image** may contain the PatientLab wordmark and an approved headline, set in Inter, because sharing services show it without the page around it. Provide matching text in `og:image:alt`.
 
 ### Lighting and composition
 
@@ -209,6 +237,7 @@ The hero's purple and yellow caps are acceptable because the homepage illustrati
 - Blood appears only inside tubes or as a simple drop. Never splashes, pools, wounds or flowing blood.
 - Urine collection is shown with abstract containers and a simple stream. No anatomy.
 - Organs are simplified symbols, never cut-away or internal views.
+- Never put a minus, slash or crossed-out symbol next to medicines. At small sizes it reads as "stop taking", which contradicts PatientLab's safety rules.
 - Don't show disease, cancer, abnormal cells or "angry" viruses.
 - **Clinical review:** any illustration that shows how to prepare or collect a sample is health information. It must go through the same clinical review as the text before release.
 
@@ -231,7 +260,7 @@ The hero's purple and yellow caps are acceptable because the homepage illustrati
 | Homepage hero (existing) | 1200 × 828 | ≈ 1.45:1 | ≈ 520–560px on desktop, up to 24rem on mobile | 72 KB (current) |
 | Guide page header scene | 1200 × 800 | 3:2 | Up to the 760px column; ≤ 26rem on mobile | ≤ 100 KB |
 | Sharing preview | 1200 × 630 | 1.91:1 | n/a | ≤ 150 KB |
-| Step-diagram picture (preferred for sequences) | `0 0 160 160`, on a soft-blue circle (`#D8E5F0`, r = 72) | 1:1 | 80px from 640px, 64px below | ≤ 4 KB each |
+| Step-diagram picture (preferred for sequences) | `0 0 160 160`, on a soft-blue circle (`#D8E5F0`, r = 72) | 1:1 | 80px from 768px, 64px below | ≤ 4 KB each |
 | Diagram (non-sequence) | `0 0 720 240` desktop; a stacked mobile version when there are more than 3 steps | 3:1 | Full column width | ≤ 8 KB |
 | Test-page illustration | `0 0 160 160` | 1:1 | 96–120px on desktop, 72px on mobile | ≤ 4 KB |
 | Empty-search and 404 | `0 0 240 180` | 4:3 | 160–200px | ≤ 6 KB |
@@ -256,10 +285,21 @@ The hero's purple and yellow caps are acceptable because the homepage illustrati
 - Naming: `<type>-<subject>.<ext>`, for example:
   - `scene-preparation.webp`
   - `diagram-fasting-evening-meal.svg` (a step-diagram picture: `diagram-<diagram>-<step>.svg`)
-  - `diagram-reference-interval.svg` and `diagram-reference-interval-mobile.svg` (a single wide diagram)
+  - `diagram-reference-interval.svg` and `diagram-reference-interval-mobile.svg` (a single wide diagram). Show the two versions with two `<img>` elements (`diagram__image--mobile` and `diagram__image--wide`) that CSS swaps at 640px, not a `<picture>` element: Chrome sometimes picked the wrong `<picture>` source while a page was being sized
   - `test-full-blood-count.svg`
   - `spot-no-results.svg`
 - Keep editable master files (such as Figma or Illustrator files) outside the website folder, and record where they're stored.
+
+### Source files for code-drawn illustrations
+
+Illustrations drawn in code keep their editable masters in the repository, in `docs/_illustration-sources/`. The folder name starts with `_` because GitHub Pages builds the site with Jekyll, which doesn't publish files or folders starting with `_`. This keeps the masters out of the live site. **If a `.nojekyll` file is ever added, move the masters outside the published site or exclude them another way.**
+
+
+- Flat SVGs in `assets/illustrations/` are themselves the source. Edit them directly.
+- Editorial scenes: `docs/_illustration-sources/scene-*.svg` (1200 × 800 masters). Export each to WebP at exactly 1200 × 800, keeping transparency, at about 90% quality. Any tool that writes WebP with transparency works; a browser canvas (`toDataURL("image/webp", 0.9)`) is enough.
+- Sharing image: `docs/_illustration-sources/social-patientlab.html`. Open it at a 1200 × 630 viewport, take a screenshot, and save it as JPG at about 85% quality.
+
+Masters for illustrations made in other tools (Figma, Illustrator) stay outside the website folder; record where they are.
 
 ### Provenance and licensing
 
@@ -307,7 +347,7 @@ The hero's purple and yellow caps are acceptable because the homepage illustrati
 |---|---|---|
 | Editorial scene | Beside the text in a two-column layout, like the hero | Between the intro text and the main content, centred, max 24–26rem wide. Use the hero's crop that trims the empty left side |
 | Test-page illustration | Beside the page title (from 768px) | Above the title at 72px |
-| Step diagram | From 640px: steps in a row, 80px pictures, horizontal connecting line | Below 640px: stacked rows, 64px pictures on the left, vertical connecting line |
+| Step diagram and picture set | From 768px: items in a row, 80px pictures, horizontal connecting line (none for sets) | Below 768px: stacked rows, 64px pictures on the left, vertical connecting line (none for sets) |
 | Diagram | Full column width | Full width. Switch to the stacked mobile version if labels or steps become cramped; check at 360px |
 | Empty-search spot | Centred above the message | Same, at the smaller end of its size range |
 
@@ -316,6 +356,20 @@ The hero's purple and yellow caps are acceptable because the homepage illustrati
 - Respect reduced-motion settings: illustrations are static. Any future animation must stop when `prefers-reduced-motion: reduce` is set.
 
 ---
+
+## Clinical review status
+
+**No illustration has been clinically reviewed yet.** Every illustration that shows a procedure, a result or a body part is health information. It needs the same clinical review as the page text before it's treated as final. Record the reviewer and date here when a review happens.
+
+| Illustration | Files | Status | Points for the reviewer |
+|---|---|---|---|
+| Fasting timeline | `diagram-fasting-*.svg` | Awaiting clinical review | Step wording; no duration shown |
+| Midstream urine steps | `diagram-midstream-*.svg` | Awaiting clinical review | Collection steps; urine drawn in palette blue |
+| Reference interval diagram | `diagram-reference-interval*.svg` | Awaiting clinical review | Bell shape is illustrative (not every test is symmetrical, and some use targets); 40 dots at evenly spaced quantiles, one beyond each end of the middle 95% |
+| Results in context set | `diagram-context-*.svg` | Awaiting clinical review | The four factors match the page text |
+| Rejected samples set | `diagram-rejected-*.svg` | Awaiting clinical review | Labelling, under-filling, clotting and damaged red cells |
+| Test page illustrations (10) | `test-*.svg` | Awaiting clinical review | **PSA:** neutral bladder and prostate motif, no gender symbol; check it's respectful. **Hepatitis B:** a magnifier over the liver (a shield was removed because it suggested immunity, which this test doesn't show). **FBC:** cell types. **Fasting glucose:** a laboratory tube, not a finger-prick meter |
+| Guide page scenes | `scene-*.webp` | Awaiting editorial review | Not procedures, but check the people and settings |
 
 ## 7. Consistency checklist
 

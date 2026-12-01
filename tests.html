@@ -9,6 +9,14 @@
     <meta property="og:site_name" content="PatientLab">
     <meta property="og:title" content="Explore laboratory tests | PatientLab">
     <meta property="og:description" content="Search and browse laboratory tests, explained in plain English.">
+    <!-- build:social -->
+    <meta property="og:image" content="https://temitope-apatira.github.io/patientlab/assets/illustrations/social-patientlab.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PatientLab: understand your lab tests before you take them. Illustration of a microscope, blood sample tubes and a lab test checklist.">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- /build:social -->
     <meta name="theme-color" content="#244b70">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preload" href="fonts/inter/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -175,6 +183,7 @@
             </div>
 
             <div id="empty-state" class="empty-state" hidden>
+                <img class="empty-state__image" src="assets/illustrations/spot-no-results.svg" alt="" width="240" height="180" loading="lazy" decoding="async">
                 <h2>No matching tests</h2>
                 <p id="empty-message"></p>
                 <p>You could try:</p>

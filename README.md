@@ -68,5 +68,5 @@ Content rules (also listed in `tests.js`):
 
 ## Before going live
 
-- Set `SITE.url` in `scripts/templates.js` to the live domain, then rebuild. This adds canonical links.
+- `SITE.url` in `scripts/templates.js` is set to the GitHub Pages address. It's used for canonical links on test pages and the absolute social sharing image (`og:image`) on every page. If the site moves to a custom domain, change it there and rebuild.
 - Review all draft test content and mark it as `reviewed`.
