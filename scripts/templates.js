@@ -109,7 +109,7 @@ function footer(base) {
     <div class="container">
         <div class="site-footer__top">
             <div class="site-footer__brand">
-                <a class="brand brand--footer" href="${base}index.html">${brandLogo(base, "patientlab-logo-white.svg")}</a>
+                <a class="brand" href="${base}index.html">${brandLogo(base, "patientlab-logo-white.svg")}</a>
                 <p>Clear, trustworthy information about laboratory tests, written for patients.</p>
             </div>
             <div class="site-footer__about">

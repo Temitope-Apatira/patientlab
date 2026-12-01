@@ -15,7 +15,8 @@ All files are flat vector SVGs with no gradients, shadows, effects or embedded i
 | `favicon/favicon.svg` | Browser tab icon: the symbol on a rounded navy tile, so it shows up on both light and dark browser themes. |
 | `favicon/favicon.ico` | Fallback for older browsers. Contains 16, 32 and 48 px versions. The 16 px version leaves out the droplet so it stays clear. |
 | `favicon/apple-touch-icon.png` | iOS home-screen icon (180 × 180, square; iOS rounds the corners). |
-| `favicon/icon-192.png`, `favicon/icon-512.png` | Android and installed-app icons, referenced by `site.webmanifest`. The symbol stays inside the maskable safe zone. |
+| `favicon/icon-192.png`, `favicon/icon-512.png` | Installed-app icons that are shown as they are (`"purpose": "any"` in `site.webmanifest`): the rounded navy tile with transparent corners. |
+| `favicon/icon-maskable-192.png`, `favicon/icon-maskable-512.png` | Android adaptive icons (`"purpose": "maskable"`). The navy fills the square, and the symbol stays inside the central safe zone so any mask shape keeps all of it. |
 | `favicon/site.webmanifest` | Web app manifest that lists the icons above. |
 
 In the white and mono versions, the liquid is solid and the droplet is cut out of it. That keeps the flask readable in a single colour.
