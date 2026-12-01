@@ -101,6 +101,7 @@ function inject(html, name, content, file) {
 function buildPage(file, navKey, regions) {
     const fullPath = path.join(ROOT, file);
     let html = fs.readFileSync(fullPath, "utf8");
+    html = inject(html, "social", T.socialMeta(), file);
     html = inject(html, "header", T.header(navKey, ""), file);
     html = inject(html, "footer", T.footer(""), file);
     Object.entries(regions || {}).forEach(([name, content]) => {

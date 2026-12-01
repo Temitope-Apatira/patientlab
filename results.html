@@ -9,6 +9,14 @@
     <meta property="og:site_name" content="PatientLab">
     <meta property="og:title" content="Understanding your laboratory results | PatientLab">
     <meta property="og:description" content="How to read a laboratory report, explained in plain English.">
+    <!-- build:social -->
+    <meta property="og:image" content="https://temitope-apatira.github.io/patientlab/assets/illustrations/social-patientlab.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PatientLab: understand your lab tests before you take them. Illustration of a microscope, blood sample tubes and a lab test checklist.">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- /build:social -->
     <meta name="theme-color" content="#244b70">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preload" href="fonts/inter/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,10 +47,15 @@
 
     <main id="main">
         <div class="container container--narrow">
-            <header class="page-header">
-                <p class="eyebrow">Understand results</p>
-                <h1>Understanding your laboratory results</h1>
-                <p class="lead">Laboratory reports are written for healthcare professionals, so they can be hard to follow. This guide explains how a report is laid out and what the numbers mean, so you can have a more informed conversation about your results.</p>
+            <header class="page-header page-header--illustrated">
+                <div class="page-header__text">
+                    <p class="eyebrow">Understand results</p>
+                    <h1>Understanding your laboratory results</h1>
+                    <p class="lead">Laboratory reports are written for healthcare professionals, so they can be hard to follow. This guide explains how a report is laid out and what the numbers mean, so you can have a more informed conversation about your results.</p>
+                </div>
+                <div class="page-header__media">
+                    <img src="assets/illustrations/scene-results.webp" alt="" width="1200" height="800" decoding="async">
+                </div>
             </header>
 
             <div class="callout callout--caution" role="note">
@@ -136,6 +149,17 @@
 
                 <h2 id="reference-intervals">Reference intervals</h2>
                 <p>A reference interval is worked out by measuring the test in a large group of healthy people. It usually covers the middle 95% of their results. That means, by design, about <strong>1 in 20 healthy people</strong> will have a result just outside the interval for any single test.</p>
+
+                <figure class="diagram">
+                    <img class="diagram__image diagram__image--mobile" src="assets/illustrations/diagram-reference-interval-mobile.svg" alt="A bell-shaped curve of results from healthy people. The shaded middle section is the reference interval. Each dot below the curve is a healthy person: the dots cluster near the middle, most fall inside the interval, and one falls just outside it at each end." width="360" height="240" loading="lazy" decoding="async">
+                    <img class="diagram__image diagram__image--wide" src="assets/illustrations/diagram-reference-interval.svg" alt="A bell-shaped curve of results from healthy people. The shaded middle section is the reference interval. Each dot below the curve is a healthy person: the dots cluster near the middle, most fall inside the interval, and one falls just outside it at each end." width="720" height="240" loading="lazy" decoding="async">
+                    <ul class="diagram__legend">
+                        <li>Below the interval</li>
+                        <li>Reference interval</li>
+                        <li>Above the interval</li>
+                    </ul>
+                    <figcaption>Each dot represents a healthy person. Most results cluster near the middle, and by design about 1 in 20 healthy people have a result just outside the interval. A reference interval is a guide, not a line between “healthy” and “unwell”. Illustration only: not to scale, and no real values are shown.</figcaption>
+                </figure>
                 <p>The more tests you have at once, the more likely it is that at least one will fall slightly outside its interval, even if you are completely well.</p>
                 <p>Some tests have different reference intervals depending on your age, sex or whether you are pregnant. For a few tests, such as cholesterol or the INR for people on warfarin, results are compared with a <em>target</em> set by your healthcare provider instead.</p>
 
@@ -169,6 +193,32 @@
                     <li>your previous results, as a change over time can matter more than a single value</li>
                     <li>other test results and examinations</li>
                 </ul>
+
+                <figure class="timeline timeline--set">
+                    <ul class="timeline__steps">
+                        <li class="timeline__step">
+                            <img class="timeline__image" src="assets/illustrations/diagram-context-history.svg" alt="" width="160" height="160" loading="lazy" decoding="async">
+                            <p class="timeline__label">Symptoms and history</p>
+                            <p class="timeline__text">Your symptoms and medical history.</p>
+                        </li>
+                        <li class="timeline__step">
+                            <img class="timeline__image" src="assets/illustrations/diagram-context-medicines.svg" alt="" width="160" height="160" loading="lazy" decoding="async">
+                            <p class="timeline__label">Medicines</p>
+                            <p class="timeline__text">The medicines you take.</p>
+                        </li>
+                        <li class="timeline__step">
+                            <img class="timeline__image" src="assets/illustrations/diagram-context-previous-results.svg" alt="" width="160" height="160" loading="lazy" decoding="async">
+                            <p class="timeline__label">Previous results</p>
+                            <p class="timeline__text">A change over time can matter more than a single value.</p>
+                        </li>
+                        <li class="timeline__step">
+                            <img class="timeline__image" src="assets/illustrations/diagram-context-other-tests.svg" alt="" width="160" height="160" loading="lazy" decoding="async">
+                            <p class="timeline__label">Other tests</p>
+                            <p class="timeline__text">Other test results and examinations.</p>
+                        </li>
+                    </ul>
+                    <figcaption>A laboratory result is one piece of information. A healthcare professional considers it alongside all of these.</figcaption>
+                </figure>
                 <p>Two people with exactly the same result may be given different advice, and both can be right.</p>
 
                 <h2 id="questions">Questions you could ask about your results</h2>

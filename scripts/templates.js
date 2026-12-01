@@ -5,12 +5,15 @@
    defined once here, so the site stays consistent.
    All content is passed through esc() before being placed in HTML.
    ------------------------------------------------------------ */
+const fs = require("fs");
+const path = require("path");
 
 const SITE = {
     name: "PatientLab",
-    // Set this to the live address (e.g. "https://www.patientlab.org")
-    // once a domain is chosen. Canonical links are added only when set.
-    url: ""
+    // The live GitHub Pages address (no trailing slash). Used for absolute
+    // links that must work outside the site: canonical links and the social
+    // sharing image. Change it here if the site moves to a custom domain.
+    url: "https://temitope-apatira.github.io/patientlab"
 };
 
 const NAV = [
@@ -126,6 +129,26 @@ ${links}
 </footer>`;
 }
 
+/* ---------- social sharing image (all pages) ---------- */
+
+// Sharing services need an absolute image address, so this uses SITE.url.
+const SOCIAL_IMAGE = {
+    path: "assets/illustrations/social-patientlab.jpg",
+    width: 1200,
+    height: 630,
+    alt: "PatientLab: understand your lab tests before you take them. Illustration of a microscope, blood sample tubes and a lab test checklist."
+};
+
+function socialMeta() {
+    if (!SITE.url) return "";
+    return `<meta property="og:image" content="${esc(SITE.url)}/${SOCIAL_IMAGE.path}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="${SOCIAL_IMAGE.width}">
+<meta property="og:image:height" content="${SOCIAL_IMAGE.height}">
+<meta property="og:image:alt" content="${esc(SOCIAL_IMAGE.alt)}">
+<meta name="twitter:card" content="summary_large_image">`;
+}
+
 /* ---------- reusable components ---------- */
 
 function testCard(test, category, base, headingLevel) {
@@ -216,6 +239,12 @@ function testPage(test, category) {
         description: test.summary
     }).replace(/</g, "\\u003c");
 
+    // Decorative header illustration, only if assets/illustrations/test-<id>.svg exists
+    const illustration = `assets/illustrations/test-${test.id}.svg`;
+    const illustrationHtml = fs.existsSync(path.join(__dirname, "..", illustration))
+        ? `<img class="test-header__image" src="${base}${esc(illustration)}" alt="" width="160" height="160" decoding="async">\n                `
+        : "";
+
     const alsoCalled = test.aliases.filter((a) => a !== test.abbreviation);
     const alsoCalledHtml = alsoCalled.length
         ? `<p class="test-header__aliases"><span>Also called:</span> ${alsoCalled.map(esc).join(", ")}</p>`
@@ -293,6 +322,7 @@ ${test.abnormal.map((a) => `    <div><dt>${esc(a.finding)}</dt><dd>${esc(a.meani
     <meta property="og:site_name" content="PatientLab">
     <meta property="og:title" content="${esc(testDisplayName(test))} | PatientLab">
     <meta property="og:description" content="${esc(description)}">
+${socialMeta().split("\n").map((l) => "    " + l).join("\n")}
     <meta name="theme-color" content="#244b70">
     <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
     <link rel="preload" href="${base}fonts/inter/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -316,7 +346,7 @@ ${header("tests", base)}
 
         <article class="test-article">
             <header class="test-header">
-                <p class="eyebrow">${esc(category.name)}</p>
+                ${illustrationHtml}<p class="eyebrow">${esc(category.name)}</p>
                 <h1>${esc(test.name)}${test.abbreviation ? ` <span class="test-header__abbr">(${esc(test.abbreviation)})</span>` : ""}</h1>
                 ${alsoCalledHtml}
                 <p class="lead">${esc(test.summary)}</p>
@@ -357,6 +387,6 @@ ${footer(base)}
 }
 
 module.exports = {
-    SITE, NAV, FASTING_LABELS, esc,
+    SITE, NAV, FASTING_LABELS, esc, socialMeta,
     header, footer, testCard, categoryCard, categoryChips, prepTable, testPage
 };
